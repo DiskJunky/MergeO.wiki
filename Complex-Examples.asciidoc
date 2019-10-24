@@ -1,0 +1,13 @@
+MergeO can deal with more complex merges, handing nested objects, collections, custom merge styles and custom merge styles only at particular points in the model. This section will outline each of these scenarios.
+
+## Nested Merges
+TODO; fill out. Unit tests found at `MergeO.UnitTests.MergerTests.Merger_MergesNestedObjectValues()`
+
+## Collections
+TODO; fill out. Unit tests found at `MergeO.UnitTests.MergerTests.Merger_DefaultMergeCriteria_UsesNewValues(params ComplexObjectNullableFields[] history)`
+
+## Custom Merges
+TODO; fill out. Unit tests found at `MergeO.UnitTests.MergerTests.Merger_NeverOverwriteNullMergeCriteria_DoesntOverwriteWithNulls()`
+
+## Custom Merge at Specific Property
+TODO; fill out. Unit tests found at `MergeO.UnitTests.MergerTests.Merger_NeverOverwriteNullMergeCriteria_DoesntOverwriteWithNulls()`
