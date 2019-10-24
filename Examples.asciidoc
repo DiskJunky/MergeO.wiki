@@ -45,17 +45,25 @@ FirstName = "Joseph"
 LastName = "Soap"
 ```
 
-## Complex Examples
-MergeO can deal with more complex merges, handing nested objects, collections, custom merge styles and custom merge styles only at particular points in the model. This section will outline each of these scenarios.
+## Merging A History
+A history of objects and also be merged, not just 2. If we have 3 instances of `Person` such that there is an original record and two subsequent updates like so;
 
-### Nested Merges
-TODO; fill out. Unit tests found at `MergeO.UnitTests.MergerTests.Merger_MergesNestedObjectValues()`
+```
+var original = new Person
+               {
+                   ID = 1,
+                   FirstName = "Joe",
+                   LastName = "Soap"
+               };
+var firstUpdate = new Person { FirstName = "Joseph" };
+var secondUpdate = new Person { LastName = "Soappee" };
 
-### Collections
-TODO; fill out. Unit tests found at `MergeO.UnitTests.MergerTests.Merger_DefaultMergeCriteria_UsesNewValues(params ComplexObjectNullableFields[] history)`
+var history = new List<Person>(new [] { original, firstUpdate, secondUpdate });
+```
 
-### Custom Merges
-TODO; fill out. Unit tests found at `MergeO.UnitTests.MergerTests.Merger_NeverOverwriteNullMergeCriteria_DoesntOverwriteWithNulls()`
-
-### Custom Merge at Specific Property
-TODO; fill out. Unit tests found at `MergeO.UnitTests.MergerTests.Merger_NeverOverwriteNullMergeCriteria_DoesntOverwriteWithNulls()`
+The call to `Merge.Merge(history)` will result in the following values in a new `Person` instance;
+```
+ID = 1
+FirstName = "Joseph"
+LastName = "Soappee"
+```
