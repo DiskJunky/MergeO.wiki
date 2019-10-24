@@ -1,0 +1,5 @@
+Welcome to the MergeO wiki!
+
+MergeO, or MergeObjects, is a library to help merge multiple versions of the same object into a single, most-recent instance. It can merge two objects or a full history and provides mechanisms to customize how the merge process is done globally, or for particular object properties in the object graph.
+
+This wiki outlines a number of scenarios and provides sample code to cover each example.
